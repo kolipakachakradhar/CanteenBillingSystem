@@ -14,6 +14,11 @@ app.use(express.static(path.join(__dirname, 'public')));
 // API Routes
 app.use('/api', orderRoutes);
 
+// Serve bill page explicitly
+app.get('/bill', (req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'bill.html'));
+});
+
 // Handle unknown API routes
 app.use('/api/*', (req, res) => {
   res.status(404).json({
